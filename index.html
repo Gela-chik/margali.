@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>მარგალი AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#111827;color:#f9fafb;
+ font-family:Arial,sans-serif;min-height:100vh;
+ display:flex;justify-content:center;
+}
+.app{width:100%;max-width:600px;padding:22px}
+header{text-align:center;padding:35px 10px}
+.logo{font-size:48px}
+h1{font-size:34px;margin:10px;color:#e5c77b}
+.sub{color:#9ca3af}
+.chat{
+ background:#1f2937;border-radius:18px;
+ padding:18px;min-height:300px;
+}
+.message{line-height:1.6;margin-bottom:18px}
+.name{color:#e5c77b;font-weight:bold}
+.input{
+ display:flex;gap:8px;margin-top:18px
+}
+input{
+ flex:1;min-width:0;padding:15px;
+ border:1px solid #4b5563;border-radius:12px;
+ background:#374151;color:white;font-size:16px;
+}
+button{
+ background:#b9954b;color:#111827;border:0;
+ border-radius:12px;padding:14px;
+ font-weight:bold;font-size:15px;
+}
+footer{text-align:center;color:#6b7280;
+ font-size:12px;margin-top:25px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="logo">✦</div>
+<h1>მარგალი</h1>
+<div class="sub">შენი პირადი ხელოვნური ინტელექტი</div>
+</header>
+<div class="chat" id="chat">
+<div class="message">
+<div class="name">მარგალი</div>
+გამარჯობა! მე ვარ მარგალი. მზად ვარ შენთან ერთად მუშაობისთვის. რით დაგეხმარო?
+</div>
+</div>
+<div class="input">
+<input id="question" placeholder="დამიწერე დავალება...">
+<button onclick="send()">გაგზავნა</button>
+</div>
+<footer>მარგალი AI • პირველი ვერსია 1.0</footer>
+</div>
+<script>
+function send(){
+ const input=document.getElementById('question');
+ const chat=document.getElementById('chat');
+ const value=input.value.trim();
+ if(!value)return;
+ chat.innerHTML += '<div class="message"><div class="name">შენ</div></div>';
+ chat.lastElementChild.appendChild(document.createTextNode(value));
+ const reply=document.createElement('div');
+ reply.className='message';
+ reply.innerHTML='<div class="name">მარგალი</div>შენი დავალება მიღებულია. ხელოვნურ ინტელექტთან დაკავშირება შემდეგ ეტაპზე მოხდება.';
+ chat.appendChild(reply);
+ input.value='';
+}
+</script>
+</body>
+</html>
